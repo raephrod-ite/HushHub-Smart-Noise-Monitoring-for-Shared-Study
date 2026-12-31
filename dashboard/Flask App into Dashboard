@@ -1,3 +1,4 @@
+import os
 import json
 import sqlite3
 from flask import Flask, jsonify, render_template_string
@@ -7,7 +8,7 @@ MQTT_BROKER = "localhost"
 MQTT_PORT = 8883
 MQTT_TOPIC = "hushhub/#"
 MQTT_USER = "dashboard_sub"
-MQTT_PASS = "abc"
+MQTT_PASS = os.environ["MQTT_PASS"]
 USE_TLS = True
 CA_CERT = "/tmp/hushhub_certs/ca.crt"
 
@@ -67,7 +68,7 @@ mqtt_client.connect(MQTT_BROKER, MQTT_PORT, 60)
 mqtt_client.subscribe(MQTT_TOPIC)
 mqtt_client.loop_start()
 
-app = Flask(_name_)
+app = Flask(__name__)
 
 HTML = """
 <!DOCTYPE html>
@@ -136,5 +137,5 @@ def api_data():
     rows.reverse()
     return jsonify([{"noise": r[0], "moving_avg": r[1], "pir": r[2], "alert": r[3], "timestamp_utc": r[4]} for r in rows])
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080)
