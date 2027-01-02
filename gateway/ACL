@@ -1,0 +1,5 @@
+user pi_gateway
+topic write hushhub/#
+
+user dashboard_sub
+topic read hushhub/#
