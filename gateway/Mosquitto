@@ -1,0 +1,7 @@
+listener 8883
+cafile /tmp/hushhub_certs/ca.crt
+certfile /tmp/hushhub_certs/server.crt
+keyfile /tmp/hushhub_certs/server.key
+allow_anonymous false
+password_file /tmp/hushhub_mosq/passwd
+acl_file /tmp/hushhub_mosq/aclfile
